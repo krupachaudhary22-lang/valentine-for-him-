@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#ffd6e8,#fff);
+  text-align:center;
+  overflow-x:hidden;
+}
+h1,h2{font-family:'Playfair Display',serif;color:#c9184a}
+.hidden{display:none}
+
+.lock{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+input{
+  padding:10px 15px;
+  border-radius:20px;
+  border:1px solid #ccc;
+}
+button{
+  margin-top:15px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:15px;
+  padding:25px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.1);
+  cursor:pointer;
+  transition:.3s;
+}
+.card:hover{transform:scale(1.05)}
+
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+}
+.popup-content{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  max-width:90%;
+}
+
+.heart{
+  position:fixed;
+  bottom:-10px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="lock" id="lock">
+  <h2>Only for you ❤️</h2>
+  <input id="pass" placeholder="Enter password">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main" class="hidden">
+<h1>Valentine’s Week for <span id="name">hardik</span> 💖</h1>
+<p id="countdown"></p>
+
+<div class="container">
+  <div class="card" onclick="openPop('rose')">🌹<br>Rose Day</div>
+  <div class="card" onclick="openPop('propose')">💍<br>Propose Day</div>
+  <div class="card" onclick="openPop('chocolate')">🍫<br>Chocolate Day</div>
+  <div class="card" onclick="openPop('teddy')">🧸<br>Teddy Day</div>
+  <div class="card" onclick="openPop('promise')">🤞<br>Promise Day</div>
+  <div class="card" onclick="openPop('hug')">🤍<br>Hug Day</div>
+  <div class="card" onclick="openPop('kiss')">💋<br>Kiss Day</div>
+  <div class="card" onclick="openPop('valentine')">❤️<br>Valentine’s Day</div>
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2 id="title"></h2>
+    <p id="msg"></p>
+    <div id="vBtns" class="hidden">
+      <button onclick="yes()">YES ❤️</button>
+      <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+    </div>
+    <button onclick="closePop()">Close</button>
+  </div>
+</div>
+
+<script>
+const PASSWORD="1602";
+
+function unlock(){
+  if(pass.value===PASSWORD){
+    lock.style.display="none";
+    main.classList.remove("hidden");
+  } else alert("Wrong password 😏");
+}
+
+const text={
+rose:"Every rose reminds me of you and my birthday memorise 🌹",
+propose:"I choose you. Always. anf forever 💍",
+chocolate:"You make life sweeter more than milkybar 🍫",
+teddy:"You are my safe place my bacha 🧸",
+promise:"I promise forever i love you so much 🤞",
+hug:"Your hug feels like home 🤍",
+kiss:"One kiss says it all ummmmmmmmmmm 💋",
+valentine:"You are my forever, my krikudiii ❤️"
+};
+
+function openPop(d){
+ popup.style.display="flex";
+ title.innerText=d==="valentine"?"Happy Valentine’s Day ❤️":"";
+ msg.innerText=text[d];
+ vBtns.classList.toggle("hidden",d!=="valentine");
+}
+function closePop(){popup.style.display="none"}
+
+function yes(){
+ msg.innerHTML="You said YES 😭❤️<br>I choose you in every lifetime.";
+ vBtns.classList.add("hidden");
+}
+function moveNo(){
+ noBtn.style.position="absolute";
+ noBtn.style.left=Math.random()*70+"%";
+ noBtn.style.top=Math.random()*70+"%";
+}
+
+const vDay=new Date("Feb 14, 2026");
+setInterval(()=>{
+ let d=Math.floor((vDay-new Date())/(1000*60*60*24));
+ countdown.innerText=d>0?d+" days to Valentine ❤️":"Happy Valentine’s Day krikudiiii 💖";
+},1000);
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=Math.random()*20+15+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
